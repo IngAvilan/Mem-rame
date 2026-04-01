@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>🃏 MEMORAMA</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Banner de victoria -->
+  <div class="win-banner" *ngIf="pairs === 8">
+    <h3>¡GANASTE!</h3>
+    <p>Lo lograste en {{ attempts }} intentos</p>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats">
+    <div class="box">
+      <span>Intentos</span>
+      <h2>{{ attempts }}</h2>
+    </div>
+    <div class="box">
+      <span>Parejas</span>
+      <h2>{{ pairs }} / 8</h2>
+    </div>
+  </div>
+
+  <!-- Tablero -->
+  <div class="board">
+    <div
+      class="card"
+      *ngFor="let card of cards"
+      [class.flipped]="card.flipped"
+      [class.matched]="card.matched"
+      (click)="flipCard(card)"
+    >
+      <div class="card-inner">
+        <div class="front">{{ card.symbol }}</div>
+        <div class="back">?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón nueva partida -->
+  <div class="new-game">
+    <ion-button color="danger" expand="block" (click)="newGame()">
+      🔄 NUEVA PARTIDA
+    </ion-button>
+  </div>
+
+</ion-content>
